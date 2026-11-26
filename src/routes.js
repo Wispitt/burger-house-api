@@ -6,6 +6,7 @@ import ProductsController from './app/controller/ProductsController.js';
 import SessionController from './app/controller/SessionController.js';
 import UserController from './app/controller/UserController.js';
 import OrderController from './app/controller/OrderController.js';
+import CreatePaymentIntentController from './app/controller/stripe/CreatePaymentIntentController.js';
 
 import multerConfig from './config/multer.cjs';
 
@@ -19,9 +20,9 @@ const upload = multer(multerConfig);
 routes.post('/users', UserController.store);
 routes.post('/sessions', SessionController.store);
 
+routes.use(authMiddleware);
 routes.get('/products', ProductsController.index);
 
-routes.use(authMiddleware);
 routes.post(
 	'/products',
 	adminMiddleware,
@@ -52,5 +53,7 @@ routes.get('/categories', CategoryController.index);
 routes.post('/orders', OrderController.store);
 routes.put('/orders/:id', adminMiddleware, OrderController.update);
 routes.get('/orders', OrderController.index);
+
+routes.post('/create-payment-intent', CreatePaymentIntentController.store);
 
 export default routes;

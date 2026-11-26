@@ -23,12 +23,8 @@ class Database {
 	}
 
 	mongo() {
-		this.mongooseConnection = mongoose.connect(
-			'mongodb://localhost:27017/burger-house',
-		);
+		this.mongooseConnection = mongoose.connect(process.env.MONGO_URL);
 	}
 }
 
 export default new Database();
-
-
