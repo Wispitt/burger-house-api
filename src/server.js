@@ -8,7 +8,8 @@ const port = process.env.PORT || 3001;
 async function startServer() {
     try {
         await database.mongo();
-
+await database.connection.authenticate();
+        console.log('PostgreSQL conectado com sucesso!');
         app.listen(port, '0.0.0.0', () => {
             console.log(`Servidor rodando na porta ${port}`);
         });
