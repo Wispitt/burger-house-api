@@ -7,9 +7,18 @@ const port = process.env.PORT || 3001;
 
 async function startServer() {
     try {
+        console.log('Iniciando conexão com MongoDB...');
+
         await database.mongo();
-await database.connection.authenticate();
+
+        console.log('MongoDB conectado com sucesso!');
+        console.log('Iniciando conexão com PostgreSQL...');
+
+        await database.connection.authenticate();
+
         console.log('PostgreSQL conectado com sucesso!');
+        await database.mongo();
+
         app.listen(port, '0.0.0.0', () => {
             console.log(`Servidor rodando na porta ${port}`);
         });
